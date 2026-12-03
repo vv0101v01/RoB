@@ -1,0 +1,85 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "vv0101v01/rob/src/frontend"
+
+import {
+  "moonbitlang/core/debug",
+  "vv0101v01/rob/src/ast",
+  "vv0101v01/rob/src/lexer",
+  "vv0101v01/rob/src/reg",
+}
+
+// Values
+pub fn analyze(@ast.Program) -> IrProgram
+
+pub fn has_errors(IrProgram) -> Bool
+
+pub fn parse(Array[@lexer.Token]) -> Result[@ast.Program, Array[ParseError]]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum DiagLevel {
+  Warning
+  Error
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Diagnostic {
+  level : DiagLevel
+  code : String
+  message : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FnRegPlan {
+  fn_name : String
+  live_ranges : Array[LiveRange]
+  spill_count : Int32
+  frame_bytes_16aligned : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IrBinding {
+  spec_id : Int32
+  spec_code : String
+  keyword : String
+  rt_fn : String
+  primary_reg : @reg.RegId
+  aux_reg : @reg.RegId
+  x86_gpr : String
+  x86_simd : String
+  x86_hint : String
+  zero_cost_erased : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IrProgram {
+  program : @ast.Program
+  bindings : Array[IrBinding]
+  reg_usage : Array[Int32]
+  callee_saved_used : Array[@reg.RegId]
+  fn_plans : Array[FnRegPlan]
+  erased_ghost_count : Int32
+  diagnostics : Array[Diagnostic]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LiveRange {
+  var_name : String
+  reg : @reg.RegId
+  def_stmt : Int32
+  last_use_stmt : Int32
+  spill_slot : Int32?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ParseError {
+  message : String
+  line : Int32
+  col : Int32
+}
+
+// Type aliases
+
+// Traits

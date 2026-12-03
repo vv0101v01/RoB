@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "vv0101v01/rob"
+
+import {
+  "moonbitlang/core/debug",
+  "vv0101v01/rob/src/ast",
+  "vv0101v01/rob/src/frontend",
+  "vv0101v01/rob/src/lexer",
+}
+
+// Values
+pub fn allocation_summary() -> String
+
+pub fn compile_rob(String) -> Result[CompileOutput, CompileError]
+
+pub fn compile_to_ir(String) -> Result[IrOutput, CompileError]
+
+pub fn format_compile_error(CompileError) -> String
+
+pub fn transpile_ir_to_moonbit(@frontend.IrProgram) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum CompileError {
+  LexFailed(Array[@lexer.LexError])
+  ParseFailed(Array[@frontend.ParseError])
+  SemanticFailed(Array[@frontend.Diagnostic])
+}
+
+pub(all) struct CompileOutput {
+  tokens : Array[@lexer.Token]
+  program : @ast.Program
+  ast_text : String
+  ir : @frontend.IrProgram
+  moonbit_code : String
+}
+
+pub(all) struct IrOutput {
+  tokens : Array[@lexer.Token]
+  program : @ast.Program
+  ast_text : String
+  ir : @frontend.IrProgram
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "vv0101v01/rob/examples/real_engine"
+
+import {
+  "vv0101v01/rob/src/rt",
+}
+
+// Values
+pub fn calibrate_conformal(@rt.RegFile16, Array[Double], Double) -> Result[Double, String]
+
+pub fn check_gain_and_contraction(@rt.RegFile16, Double, Double, Double) -> Result[Double, String]
+
+pub fn check_info_dpi(@rt.RegFile16, @rt.JointDist, @rt.JointDist) -> Result[Double, String]
+
+pub fn check_lyap_posdef_and_roa(@rt.RegFile16, @rt.Mat, Array[Double], Double) -> Result[Bool, String]
+
+pub fn eval_causal_cf(@rt.RegFile16, @rt.ScmModel, Array[Double], Double) -> Result[Double, String]
+
+pub fn safe_control_step(@rt.RegFile16, Array[Double], Double, Array[Double], Double) -> Result[Array[Double], String]
+
+pub fn verify_trit_and_stl(@rt.RegFile16, @rt.Trit, @rt.Trit, Array[Double]) -> @rt.Trit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

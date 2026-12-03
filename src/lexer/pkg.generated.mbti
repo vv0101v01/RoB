@@ -1,0 +1,94 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "vv0101v01/rob/src/lexer"
+
+import {
+  "moonbitlang/core/debug",
+  "vv0101v01/rob/src/reg",
+}
+
+// Values
+pub fn tokenize(String) -> Result[Array[Token], Array[LexError]]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct LexError {
+  message : String
+  line : Int32
+  col : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Span {
+  line : Int32
+  col : Int32
+  start : Int32
+  end : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Token {
+  kind : TokenKind
+  lexeme : String
+  span : Span
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TokenKind {
+  KwModule
+  KwFn
+  KwLet
+  KwReturn
+  KwIf
+  KwElse
+  KwIn
+  KwAlign
+  KwDwell
+  KwFallback
+  DomainKw(Int32, String)
+  RegTag(@reg.RegId, String)
+  BoolLit(Bool)
+  TritLit(String)
+  IntLit(Int32)
+  FloatLit(Double)
+  StrLit(String)
+  Ident(String)
+  TriAnd
+  TriOr
+  ColonEq
+  Arrow
+  LArrow
+  Le
+  Ge
+  EqEq
+  NotEq
+  PipePipe
+  AmpAmp
+  Plus
+  Minus
+  Star
+  Slash
+  Caret
+  Lt
+  Gt
+  Eq
+  Pipe
+  Bang
+  LParen
+  RParen
+  LBracket
+  RBracket
+  LBrace
+  RBrace
+  Comma
+  Semi
+  Colon
+  Dot
+  Prime
+  Eof
+}
+
+// Type aliases
+
+// Traits

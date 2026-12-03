@@ -1,0 +1,431 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "vv0101v01/rob/src/rt"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn active_set_mask(RegFile16, Polytope, Array[Double], Double) -> Result[UInt64, String]
+
+pub fn banach_contract(RegFile16, Double, Double, Int32) -> Result[Double, String]
+
+pub fn biquad_filter(RegFile16, Biquad, Array[Double]) -> Array[Double]
+
+pub fn bitset_avoid_check(RegFile16, UInt64, UInt64) -> Result[Unit, Int32]
+
+pub fn cbf_class_k(RegFile16, Double, Double, Double) -> Result[Double, String]
+
+pub fn cbf_eval_ball(RegFile16, Array[Double], Array[Double], Double) -> Result[(Double, Array[Double]), String]
+
+pub fn cbf_lie_f(RegFile16, Array[Double], Array[Double]) -> Result[Double, String]
+
+pub fn cbf_lie_g(RegFile16, Array[Double], Mat) -> Result[Array[Double], String]
+
+pub fn cbf_qp_project(RegFile16, Array[Double], Double, Array[Double], Double) -> Result[Array[Double], String]
+
+pub fn cond_entropy(RegFile16, JointDist) -> Double
+
+pub fn cond_mutual_info(RegFile16, JointDist3D) -> Double
+
+pub fn conformal_quantile(RegFile16, Array[Double], Double) -> Result[Double, String]
+
+pub fn dim_matmul(RegFile16, Mat, Mat) -> Result[Mat, String]
+
+pub fn dist_new(RegFile16, Array[Double]) -> Result[Dist, String]
+
+pub fn dpi_verify(RegFile16, Double, Double, Double) -> Result[Double, String]
+
+pub fn empirical_coverage(RegFile16, Array[Double], Double) -> Result[Double, String]
+
+pub fn entropy_chain_verify(RegFile16, JointDist) -> (Double, Double, Double, Double)
+
+pub fn fuel_consume(RegFile16, FuelBox, Int32) -> Bool
+
+pub fn fuel_new(RegFile16, Int32) -> Result[FuelBox, String]
+
+pub fn graph_cpre(RegFile16, Array[Array[UInt64]], UInt64) -> Result[UInt64, String]
+
+pub fn graph_fixpoint_reach(RegFile16, BitGraph, UInt64, FuelBox) -> Result[(UInt64, Int32), String]
+
+pub fn graph_post(RegFile16, BitGraph, UInt64) -> UInt64
+
+pub fn graph_pre(RegFile16, BitGraph, UInt64) -> UInt64
+
+pub fn hinf_norm_sweep(RegFile16, Mat, Mat, Mat, Mat, Array[Double]) -> Result[(Double, Double), String]
+
+pub fn ib_lagrangian(RegFile16, JointDist, JointDist, Double) -> Result[Double, String]
+
+pub fn interval_add(Interval, Interval) -> Interval
+
+pub fn interval_div(Interval, Interval) -> Result[Interval, String]
+
+pub fn interval_mul(Interval, Interval) -> Interval
+
+pub fn interval_new(RegFile16, Double, Double) -> Result[Interval, String]
+
+pub fn inv_check_step(RegFile16, Array[Array[Double]], (Array[Double]) -> Bool, (Array[Double]) -> Array[Double]) -> Result[Int32, Int32]
+
+pub fn joint_dist_3d_new(Int32, Int32, Int32, Array[Double]) -> Result[JointDist3D, String]
+
+pub fn joint_dist_new(RegFile16, Int32, Int32, Array[Double]) -> Result[JointDist, String]
+
+pub fn joint_entropy(JointDist) -> Double
+
+pub fn joint_marginal_x(JointDist) -> Dist
+
+pub fn joint_marginal_y(JointDist) -> Dist
+
+pub fn k_induction_verify(RegFile16, BitGraph, UInt64, UInt64, Int32) -> Result[Bool, String]
+
+pub fn kkt_verify(RegFile16, Polytope, Array[Double], Array[Double], Array[Double], Double) -> Result[KktReport, String]
+
+pub fn kl_divergence(RegFile16, Dist, Dist) -> Result[Double, String]
+
+pub fn l2_gain_verify(RegFile16, Array[Double], Array[Double], Double) -> Result[(Double, Bool), String]
+
+pub fn lip_compose(RegFile16, Double, Double) -> Result[Double, String]
+
+pub fn lip_local_inf_norm(RegFile16, Mat) -> Double
+
+pub fn lip_verify_pair(RegFile16, Array[Double], Array[Double], Array[Double], Array[Double], Double) -> Result[(Double, Bool), String]
+
+pub fn loop_inv_verify(RegFile16, Double, Int32, (Double) -> Bool, (Double) -> Double) -> Result[Double, String]
+
+pub fn lyap_decay_verify(RegFile16, Double, Double, Double, Double) -> Result[Double, String]
+
+pub fn lyap_dot_quad(RegFile16, Mat, Array[Double], Array[Double]) -> Result[Double, String]
+
+pub fn lyap_in_roa(RegFile16, Mat, Array[Double], Double) -> Result[Bool, String]
+
+pub fn lyap_posdef_cholesky(RegFile16, Mat) -> Result[Mat, String]
+
+pub fn lyap_quad(RegFile16, Mat, Array[Double]) -> Result[Double, String]
+
+pub fn mat_add(Mat, Mat) -> Result[Mat, String]
+
+pub fn mat_frob_norm(Mat) -> Double
+
+pub fn mat_inv(Mat) -> Result[Mat, String]
+
+pub fn mat_mul(Mat, Mat) -> Result[Mat, String]
+
+pub fn mat_sub(Mat, Mat) -> Result[Mat, String]
+
+pub fn mat_transpose(Mat) -> Mat
+
+pub fn mat_vec_mul(Mat, Array[Double]) -> Result[Array[Double], String]
+
+pub fn mi_hist_estimate(RegFile16, Array[Double], Array[Double], Int32) -> Result[Double, String]
+
+pub fn mutual_info(RegFile16, JointDist) -> Double
+
+pub fn nagumo_pos_inv(RegFile16, Polytope, Array[Double], Array[Double], Double) -> Result[Unit, Int32]
+
+pub fn oracle_query(RegFile16, FuelBox, Int32, () -> Trit) -> Result[Trit, String]
+
+pub fn pi_vec_make(RegFile16, Int32, Array[Double]) -> Result[PiVec, String]
+
+pub fn polytope_max_violation(Polytope, Array[Double]) -> Result[Double, String]
+
+pub fn polytope_new(RegFile16, Mat, Array[Double]) -> Result[Polytope, String]
+
+pub fn polytope_pgd_min(RegFile16, Polytope, Mat, Array[Double], Array[Double], Double, Int32) -> Result[(Array[Double], Double), String]
+
+pub fn polytope_project(RegFile16, Polytope, Array[Double], Int32, Double) -> Result[Array[Double], String]
+
+pub fn rcps_hoeffding_ucb(RegFile16, Array[Double], Double, Double) -> Result[(Double, Bool), String]
+
+pub fn refine_check(RegFile16, Double, String, (Double) -> Bool) -> Result[RefinedDouble, String]
+
+pub fn rice_overapprox(RegFile16, Bool, Bool) -> RiceApproxResult
+
+pub fn scm_backdoor_adjust(RegFile16, Array[Double], Dist) -> Result[Double, String]
+
+pub fn scm_counterfactual(RegFile16, ScmModel, Array[Double], Int32, Double, Int32) -> Result[Double, String]
+
+pub fn scm_do_intervene(RegFile16, ScmModel, Array[Double], Int32, Double) -> Result[Array[Double], String]
+
+pub fn scm_eval(RegFile16, ScmModel, Array[Double]) -> Result[Array[Double], String]
+
+pub fn scm_topo_sort(RegFile16, ScmModel) -> Result[Array[Int32], String]
+
+pub fn selective_abstain(RegFile16, Double, Double, Double) -> AbstainDecision
+
+pub fn selective_risk(RegFile16, Array[Double], Array[Bool]) -> Result[(Double, Double), String]
+
+pub fn semi_decide(RegFile16, FuelBox, (Int32) -> Trit) -> SemiOutcome
+
+pub fn shannon_entropy(Dist) -> Double
+
+pub fn sigma_pack(RegFile16, Double, String, (Double) -> Bool) -> Result[SigmaPair, String]
+
+pub fn small_gain_verify(RegFile16, Double, Double) -> Result[Double, String]
+
+pub fn solve_dare(RegFile16, Mat, Mat, Mat, Mat, Int32, Double) -> Result[(Mat, Double), String]
+
+pub fn spectral_norm(RegFile16, Mat, Int32) -> Result[Double, String]
+
+pub fn state_guard_zcross(RegFile16, Double, Double) -> CrossingKind
+
+pub fn state_new(RegFile16, Array[Double], Int32) -> Result[StateBuf, String]
+
+pub fn state_reset_swap(RegFile16, StateBuf, Mat?) -> Result[Array[Double], String]
+
+pub fn state_switch_dwell(RegFile16, StateBuf, Int32, Int32) -> Bool
+
+pub fn state_trans_linear(RegFile16, StateBuf, Mat, Mat, Array[Double]) -> Result[Array[Double], String]
+
+pub fn stl_always(RegFile16, Array[Double], Int32, Int32, Int32) -> Result[Double, String]
+
+pub fn stl_eval_formula(RegFile16, StlFormula, Array[Double], Int32) -> Result[Double, String]
+
+pub fn stl_eventually(RegFile16, Array[Double], Int32, Int32, Int32) -> Result[Double, String]
+
+pub fn stl_next(RegFile16, Array[Double], Int32, Int32) -> Result[Double, String]
+
+pub fn stl_until(RegFile16, Array[Double], Array[Double], Int32, Int32, Int32) -> Result[Double, String]
+
+pub fn timeout_check(RegFile16, Int32, Int32) -> Result[Int32, String]
+
+pub fn trit_decode(Int32) -> Trit
+
+pub fn trit_encode(Trit) -> Int32
+
+pub fn trit_gate(RegFile16, Trit, Double, Double, Double) -> Result[Double, String]
+
+pub fn trit_kand(RegFile16, Trit, Trit) -> Trit
+
+pub fn trit_knot(RegFile16, Trit) -> Trit
+
+pub fn trit_kor(RegFile16, Trit, Trit) -> Trit
+
+pub fn trit_luka(RegFile16, Double, Double) -> Result[Double, String]
+
+pub fn trit_luka_tnorm(Double, Double) -> Result[Double, String]
+
+pub fn trit_new(RegFile16, Trit) -> Trit
+
+pub fn trit_quant(RegFile16, QuantKind, Array[Trit]) -> Trit
+
+pub fn vec_add(Array[Double], Array[Double]) -> Result[Array[Double], String]
+
+pub fn vec_dot(Array[Double], Array[Double]) -> Result[Double, String]
+
+pub fn vec_norm2(Array[Double]) -> Double
+
+pub fn vec_sub(Array[Double], Array[Double]) -> Result[Array[Double], String]
+
+pub fn zono_flowpipe(RegFile16, Mat, Zonotope, Zonotope, Int32) -> Result[Array[Zonotope], String]
+
+pub fn zono_interval_hull(Zonotope) -> Array[Interval]
+
+pub fn zono_linear_map(Mat, Zonotope) -> Result[Zonotope, String]
+
+pub fn zono_minkowski(RegFile16, Zonotope, Zonotope) -> Result[Zonotope, String]
+
+pub fn zono_new(RegFile16, Array[Double], Mat) -> Result[Zonotope, String]
+
+pub fn zono_reduce_box(RegFile16, Zonotope) -> Result[Zonotope, String]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum AbstainDecision {
+  Accepted(Double)
+  Abstained(Double)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Biquad {
+  b0 : Double
+  b1 : Double
+  b2 : Double
+  a1 : Double
+  a2 : Double
+  mut z1 : Double
+  mut z2 : Double
+}
+pub fn Biquad::new(Double, Double, Double, Double, Double) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BitGraph {
+  num_nodes : Int32
+  adj : Array[UInt64]
+}
+pub fn BitGraph::new(Int32, Array[UInt64]) -> Result[Self, String]
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CrossingKind {
+  NoCross
+  RisingEdge
+  FallingEdge
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Dist {
+  probs : Array[Double]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FuelBox {
+  mut remaining : Int32
+  max_budget : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Interval {
+  lo : Double
+  hi : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct JointDist {
+  nx : Int32
+  ny : Int32
+  probs : Array[Double]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct JointDist3D {
+  nx : Int32
+  ny : Int32
+  nz : Int32
+  probs : Array[Double]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct KktReport {
+  primal_ok : Bool
+  dual_ok : Bool
+  comp_slack_ok : Bool
+  stationarity_ok : Bool
+  stationarity_norm : Double
+  all_satisfied : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Mat {
+  rows : Int32
+  cols : Int32
+  data : Array[Double]
+}
+pub fn Mat::at(Self, Int32, Int32) -> Double
+pub fn Mat::identity(Int32) -> Self
+pub fn Mat::new(Int32, Int32, Array[Double]) -> Result[Self, String]
+pub fn Mat::set(Self, Int32, Int32, Double) -> Unit
+pub fn Mat::zeros(Int32, Int32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PiVec {
+  dim : Int32
+  elems : Array[Double]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Polytope {
+  a : Mat
+  b : Array[Double]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum QuantKind {
+  ForAll
+  Exists
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RefinedDouble {
+  value : Double
+  predicate_name : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RegFile16 {
+  mut r0_acc : Double
+  mut r1_trit : Int32
+  mut r2_cnt : Int32
+  mut r3_ent : Double
+  mut r4_src : Double
+  mut r5_dst : Double
+  mut r6_frm : UInt64
+  mut r7_stk : Int32
+  mut r8_bnd : Int32
+  mut r9_opt : UInt64
+  mut r10_lyap : Double
+  mut r11_cbf : Double
+  mut r12_gain : Double
+  mut r13_reach : Double
+  mut r14_risk : Double
+  mut r15_scm : Double
+}
+pub fn RegFile16::new() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RiceApproxResult {
+  sound_overapprox : Bool
+  downgraded_from_undecidable : Bool
+  note : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ScmModel {
+  num_nodes : Int32
+  weights : Mat
+  biases : Array[Double]
+}
+pub fn ScmModel::new(Int32, Mat, Array[Double]) -> Result[Self, String]
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SemiOutcome {
+  ProvenTrue(Int32)
+  RefutedFalse(Int32)
+  UnknownExhausted(Int32)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SigmaPair {
+  value : Double
+  witness_tag : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StateBuf {
+  curr : Array[Double]
+  next : Array[Double]
+  align_bytes : Int32
+  mut mode : Int32
+  mut dwell_steps : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum StlFormula {
+  GeThreshold(Double)
+  LeThreshold(Double)
+  Not(StlFormula)
+  And(StlFormula, StlFormula)
+  Or(StlFormula, StlFormula)
+  Always(Int32, Int32, StlFormula)
+  Eventually(Int32, Int32, StlFormula)
+  Until(Int32, Int32, StlFormula, StlFormula)
+  Next(Int32, StlFormula)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Trit {
+  U
+  T
+  F
+  B
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Zonotope {
+  center : Array[Double]
+  generators : Mat
+}
+
+// Type aliases
+
+// Traits

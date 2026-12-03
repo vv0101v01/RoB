@@ -1,0 +1,107 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "vv0101v01/rob/src/reg"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn all_regs() -> Array[RegSpec]
+
+pub fn all_specs() -> Array[SyntaxSpec]
+
+pub fn get_reg_spec(RegId) -> RegSpec
+
+pub fn lookup_keyword(String) -> SyntaxSpec?
+
+pub fn lookup_reg_alias(String) -> RegId?
+
+pub fn lookup_spec_by_id(Int32) -> SyntaxSpec?
+
+pub fn reg_allocation_counts() -> Array[(RegId, Int32)]
+
+pub fn reg_field_name(RegId) -> String
+
+pub fn reg_index(RegId) -> Int32
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum AbiKind {
+  CallerSaved
+  CalleeSaved
+  StackPointer
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Domain {
+  MultiValuedLogic
+  StateTransition
+  ConditionalEntropy
+  UndecidableBoundary
+  OptimalFeasibleRegion
+  MutualInformation
+  LyapunovFunction
+  ControlBarrierFunction
+  HInfSmallGain
+  TemporalLogic
+  ReachabilityAnalysis
+  Reachability
+  Invariants
+  LipschitzContinuity
+  CoverageSelectiveRisk
+  DependentRefinementTypes
+  StructuralEquations
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RegId {
+  R0
+  R1
+  R2
+  R3
+  R4
+  R5
+  R6
+  R7
+  R8
+  R9
+  R10
+  R11
+  R12
+  R13
+  R14
+  R15
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RegSpec {
+  id : RegId
+  index : Int32
+  alias_name : String
+  x86_gpr : String
+  x86_simd : String
+  abi : AbiKind
+  role : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SyntaxSpec {
+  id : Int32
+  code : String
+  keyword : String
+  domain : Domain
+  primary_reg : RegId
+  aux_reg : RegId
+  min_args : Int32
+  max_args : Int32
+  rt_fn : String
+  x86_hint : String
+  math_desc : String
+  zero_cost_erased : Bool
+}
+
+// Type aliases
+
+// Traits

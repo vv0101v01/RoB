@@ -1,0 +1,91 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "vv0101v01/rob/src/ast"
+
+import {
+  "moonbitlang/core/debug",
+  "vv0101v01/rob/src/reg",
+}
+
+// Values
+pub fn pretty_ast(Program) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ConstructNode {
+  spec_id : Int32
+  keyword : String
+  reg_override : @reg.RegId?
+  label : String?
+  bounds : (Expr, Expr)?
+  args : Array[Expr]
+  align_bytes : Int32?
+  dwell_min : Expr?
+  fallback_expr : Expr?
+  body : Array[Stmt]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Expr {
+  BoolLit(Bool)
+  IntLit(Int32)
+  FloatLit(Double)
+  StrLit(String)
+  TritLit(String)
+  Ident(String)
+  RegRef(@reg.RegId)
+  Unary(String, Expr)
+  Binary(String, Expr, Expr)
+  Call(String, Array[Expr])
+  Index(Expr, Expr)
+  ArrayLit(Array[Expr])
+  ConstructExpr(ConstructNode)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FnDef {
+  name : String
+  params : Array[Param]
+  ret_ty : TypeExpr?
+  ret_reg : @reg.RegId?
+  body : Array[Stmt]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Param {
+  name : String
+  ty : TypeExpr?
+  reg_hint : @reg.RegId?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Program {
+  module_name : String
+  items : Array[TopItem]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Stmt {
+  LetStmt(String, @reg.RegId?, TypeExpr?, Expr)
+  ConstructStmt(ConstructNode)
+  ReturnStmt(Expr)
+  ExprStmt(Expr)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TopItem {
+  FnDecl(FnDef)
+  TopConstruct(ConstructNode)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TypeExpr {
+  Named(String)
+  Generic(String, Array[TypeExpr])
+  Refined(String, String, Expr)
+}
+
+// Type aliases
+
+// Traits
